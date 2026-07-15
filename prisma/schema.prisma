@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// 朋友的资料卡
+model Friend {
+  id         String   @id @default(cuid())
+  slug       String   @unique /// URL 友好名称，如 "xiaomei"
+  nickname   String   /// 昵称
+  avatarUrl  String?  /// 头像（可空则显示首字母）
+  tagline    String   /// 一句话介绍
+  bio        String   /// 长文介绍
+  /// 性格标签，逗号分隔，如 "ESFP,猫奴,咖啡豆研究员"
+  tags String @default("")
+  /// 社交链接，存为 JSON 字符串：[{"label":"bilibili","url":"...","icon":"bilibili"}]
+  links String @default("[]")
+  /// 照片 URL 列表，存为 JSON 字符串：["https://...","https://..."]
+  photos String @default("[]")
+  /// 抖音个人主页的完整链接（点击直接跳转，例如 https://www.douyin.com/user/MS4wLjAB...）
+  douyin String? @default("")
+  /// 抖音个人主页的截图（真实图片，显示在手机框内；留空则显示占位）
+  douyinImage String? @default("")
+  accent     String   @default("#fef3c7")
+  /// 是否展示（隐藏而不是删除）
+  published  Boolean  @default(true)
+  /// 排序权重（越大越靠前）
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

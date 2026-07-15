@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "friends-dev",
+      "runtimeExecutable": "D:/wpc/work/node-lts/node-v22.16.0-win-x64/next",
+      "runtimeArgs": [],
+      "port": 3100
+    }
+  ]
+}

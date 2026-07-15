@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ---------- 手绘插画风设计令牌 ---------- */
+@theme {
+  --font-display: "Patrick Hand", "Comic Sans MS", "Segoe Script", system-ui, sans-serif;
+  --font-body: "Comic Neue", "Patrick Hand", system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+
+  /* 暖色调色板 + 手绘 "纸张" 质感 */
+  --color-paper: #fdf6e3;
+  --color-paper-2: #fffaf0;
+  --color-ink: #2b2118;
+  --color-ink-soft: #4a3f33;
+  --color-sketch: #2b2118; /* 手绘线条颜色 */
+  --color-sketch-soft: #8a7f71;
+
+  --color-sticker-pink: #ffdde7;
+  --color-sticker-mint: #d6f5e3;
+  --color-sticker-sun: #fde68a;
+  --color-sticker-sky: #c7e3ff;
+  --color-sticker-lilac: #e3d4ff;
+
+  --shadow-sticker: 2px 3px 0 0 rgba(43, 33, 24, 0.85);
+  --shadow-card: 3px 4px 0 0 rgba(43, 33, 24, 0.7);
+}
+
+/* ---------- 基础 ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+/* 纸张纹理：淡淡的噪点 + 网格 */
+.bg-paper-texture {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(43, 33, 24, 0.06) 1px, transparent 0),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.165  0 0 0 0 0.129  0 0 0 0 0.094  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- 全屏区块布局 ---------- */
+.snap-section {
+  min-height: 100dvh;
+  scroll-margin-top: 0;
+}
+
+/* ---------- 手绘边框（不规则 SVG 感） ---------- */
+.sketch-border {
+  position: relative;
+}
+.sketch-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  border: 2.5px solid var(--color-sketch);
+  pointer-events: none;
+  opacity: 0.85;
+  transform: rotate(-0.6deg);
+}
+
+/* ---------- 简易 "胶带" 装饰 ---------- */
+.tape {
+  background: rgba(253, 230, 138, 0.7);
+  box-shadow: 0 1px 4px rgba(43, 33, 24, 0.18);
+  transform: rotate(-3deg);
+}
+
+/* ---------- 输入框手绘边框 ---------- */
+.sketch-input {
+  width: 100%;
+  border-radius: 12px 6px 14px 5px / 5px 14px 7px 16px;
+  border: 2.5px solid var(--color-sketch);
+  background: var(--color-paper-2);
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  outline: none;
+  transition: box-shadow 0.15s, transform 0.1s;
+  transform: rotate(-0.2deg);
+}
+.sketch-input:focus {
+  box-shadow: var(--shadow-sticker);
+  transform: rotate(0deg);
+}
+.sketch-input::placeholder {
+  color: var(--color-sketch-soft);
+  opacity: 0.7;
+}
+select.sketch-input {
+  appearance: auto;
+}
+
+/* ---------- 滚动指示器动画 ---------- */
+@keyframes bobble {
+  0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+  50% { transform: translateY(6px) rotate(0.5deg); }
+}
+.bobble { animation: bobble 2.4s ease-in-out infinite; }
+@keyframes scribble-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 修复 React Rough Notation 的层级 ---------- */
+.rough-annotation { z-index: 2; }
+.rough-annotation svg { pointer-events: none; }
+
+/* 选中文字颜色 */
+::selection {
+  background: var(--color-sticker-sun);
+  color: var(--color-ink);
+}
+
+/* 滚动条美化（可选） */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-sketch-soft);
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+}
